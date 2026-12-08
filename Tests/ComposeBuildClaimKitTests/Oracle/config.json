@@ -1,0 +1,156 @@
+{
+ "typo-key": {
+  "exit": 15,
+  "error": "validating /private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-441whrcm/compose.yaml: services.web.build Additional property contxt is not allowed",
+  "build": null
+ },
+ "args-string": {
+  "exit": 15,
+  "error": "validating /private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-wtsu149y/compose.yaml: services.web.build.args must be a mapping",
+  "build": null
+ },
+ "args-list": {
+  "exit": 0,
+  "error": "",
+  "build": {
+   "context": "/private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-2pgcwep3",
+   "dockerfile": "Dockerfile",
+   "args": {
+    "VERSION": "1"
+   }
+  }
+ },
+ "args-map-number": {
+  "exit": 0,
+  "error": "",
+  "build": {
+   "context": "/private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-79w4jukt",
+   "dockerfile": "Dockerfile",
+   "args": {
+    "VERSION": "1"
+   }
+  }
+ },
+ "args-nested-map": {
+  "exit": 15,
+  "error": "validating /private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-38cap81m/compose.yaml: services.web.build.args.OPTS must be a string, number, boolean or null",
+  "build": null
+ },
+ "no-context": {
+  "exit": 0,
+  "error": "",
+  "build": {
+   "context": "/private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-coap8v7x",
+   "dockerfile": "Dockerfile"
+  }
+ },
+ "dockerfile-and-inline": {
+  "exit": 15,
+  "error": "service \"web\" declares mutualy exclusive dockerfile and dockerfile_inline: invalid compose project",
+  "build": null
+ },
+ "target-number": {
+  "exit": 15,
+  "error": "validating /private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-c1sncarv/compose.yaml: services.web.build.target must be a string",
+  "build": null
+ },
+ "build-list": {
+  "exit": 15,
+  "error": "validating /private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-y4oyn67l/compose.yaml: services.web.build must be a string",
+  "build": null
+ },
+ "build-empty-string": {
+  "exit": 0,
+  "error": "",
+  "build": {
+   "dockerfile": "Dockerfile"
+  }
+ },
+ "cache-from-string": {
+  "exit": 15,
+  "error": "validating /private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-2j33t3gz/compose.yaml: services.web.build.cache_from must be a list",
+  "build": null
+ },
+ "pull-policy-build-no-build": {
+  "exit": 0,
+  "error": "",
+  "build": null
+ },
+ "context-missing-dir": {
+  "exit": 0,
+  "error": "",
+  "build": {
+   "context": "/private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-ambk75n0/nosuchdir",
+   "dockerfile": "Dockerfile"
+  }
+ },
+ "dockerfile-absolute": {
+  "exit": 0,
+  "error": "",
+  "build": {
+   "context": "/private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-ib8lj8pd",
+   "dockerfile": "/tmp/Dockerfile"
+  }
+ },
+ "no-image-no-build": {
+  "exit": 15,
+  "error": "service \"web\" has neither an image nor a build context specified: invalid compose project",
+  "build": null
+ },
+ "args-list-no-value": {
+  "exit": 0,
+  "error": "",
+  "build": {
+   "context": "/private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-mxnu94ig",
+   "dockerfile": "Dockerfile"
+  }
+ },
+ "args-map-null": {
+  "exit": 0,
+  "error": "",
+  "build": {
+   "context": "/private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-qnqfj3g7",
+   "dockerfile": "Dockerfile"
+  }
+ },
+ "build-and-image": {
+  "exit": 0,
+  "error": "",
+  "build": {
+   "context": "/private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-mtnfm05h",
+   "dockerfile": "Dockerfile"
+  }
+ },
+ "args-list-bad-item": {
+  "exit": 15,
+  "error": "services.web.build.args.[0]: unexpected type map[string]interface {}",
+  "build": null
+ },
+ "args-bool": {
+  "exit": 0,
+  "error": "",
+  "build": {
+   "context": "/private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-8ijy3ypx",
+   "dockerfile": "Dockerfile",
+   "args": {
+    "DEBUG": "true"
+   }
+  }
+ },
+ "args-list-dup": {
+  "exit": 0,
+  "error": "",
+  "build": {
+   "context": "/private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-34z2w_nl",
+   "dockerfile": "Dockerfile",
+   "args": {
+    "V": "2"
+   }
+  }
+ },
+ "build-number": {
+  "exit": 15,
+  "error": "validating /private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbkc-jq4c5cx6/compose.yaml: services.web.build must be a string",
+  "build": null
+ }
+}

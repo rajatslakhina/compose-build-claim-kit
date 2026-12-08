@@ -1,0 +1,422 @@
+[
+  {
+    "id": "c01",
+    "kind": "correct",
+    "question": "I set `APP_VERSION: 1.4.2` under `build: args:` in compose.yaml, but `docker compose exec api env` doesn't list APP_VERSION. What am I missing?",
+    "answer": "That's expected. Values under `build: args:` only exist while the image is being built: a `RUN` step that comes after `ARG APP_VERSION` in the Dockerfile can read it, but the running container doesn't get it.\n\nIf you need the value at runtime too, copy it into an environment variable in the Dockerfile:\n\n```dockerfile\nARG APP_VERSION\nENV APP_VERSION=$APP_VERSION\n```\n\nThen rebuild with `docker compose up --build` and the container will see `APP_VERSION`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c02",
+    "kind": "correct",
+    "question": "Can a RUN step in my Dockerfile read the variables I put under `environment:` for the service?",
+    "answer": "No. `environment:` is applied when Compose creates the container, so it only affects the running container. During the build, a `RUN` step sees those variables as empty.\n\nFor build-time values, use `build: args:` and declare each one with `ARG` in the Dockerfile:\n\n```yaml\nservices:\n  web:\n    build:\n      context: .\n      args:\n        NODE_ENV: production\n    environment:\n      NODE_ENV: production\n```\n\nHere the `args:` entry feeds the build (for steps after `ARG NODE_ENV`), and the `environment:` entry feeds the container.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c03",
+    "kind": "correct",
+    "question": "does env_file get loaded during docker compose build? my RUN step needs DB_HOST from it",
+    "answer": "It doesn't. Whatever you list in `env_file:` is loaded into the running container only; `RUN` instructions during the build see those variables empty.\n\nIf the build really needs `DB_HOST`, pass it through `build: args:` and add `ARG DB_HOST` to the Dockerfile before the `RUN` that uses it.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c04",
+    "kind": "correct",
+    "question": "I added `BUILD_FLAVOR: lite` under args but `RUN echo $BUILD_FLAVOR` prints an empty line. Why?",
+    "answer": "Most likely the Dockerfile never declares it. A key under `args:` only reaches `RUN` steps that come after an `ARG BUILD_FLAVOR` line; without that line the variable is empty during the build. If you build with the classic builder (`DOCKER_BUILDKIT=0`) you'll also get a warning along the lines of `[Warning] One or more build-args [BUILD_FLAVOR] were not consumed`.\n\nFix:\n\n```dockerfile\nFROM alpine:3.20\nARG BUILD_FLAVOR\nRUN echo \"flavor=$BUILD_FLAVOR\"\n```",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c05",
+    "kind": "correct",
+    "question": "Do I need `ARG HTTP_PROXY` in the Dockerfile for `apk add` behind our corporate proxy? I pass it under build args in compose.",
+    "answer": "No, the proxy variables are the exception. `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`, `FTP_PROXY` and `ALL_PROXY` (and their lowercase forms) are predefined build args, so when you pass them under `build: args:` they reach `RUN` steps even without an `ARG` line.\n\nThey still don't end up in the running container, though. If the app itself needs the proxy at runtime, set it under `environment:` as well.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c06",
+    "kind": "correct",
+    "question": "How can I override one build arg from the command line without editing compose.yaml?",
+    "answer": "Use `--build-arg` with `docker compose build`:\n\n```bash\ndocker compose build --build-arg PYTHON_VERSION=3.13 api\n```\n\nThat value wins over the `PYTHON_VERSION` under `args:` in the compose file, but only for that build. The file itself is unchanged, so a later plain `docker compose build` uses the file's value again.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c07",
+    "kind": "correct",
+    "question": "What does `- GIT_SHA` with no value mean in the args list? Does it send an empty string?",
+    "answer": "No, it doesn't send an empty string. An entry without a value tells Compose to look the value up:\n\n1. first in the shell environment you run `docker compose build` from;\n2. if the shell doesn't set it, in the project's `.env` file;\n3. if neither sets it, Compose leaves the arg out entirely.\n\nIn that last case the Dockerfile's own default applies, e.g. `ARG GIT_SHA=unknown` gives `unknown`. The map form `GIT_SHA:` with nothing after the colon behaves the same way.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c08",
+    "kind": "correct",
+    "question": "I have `TAG=1.2` in .env and `ARG TAG` in my Dockerfile, but RUN prints TAG as empty. Isn't Compose supposed to read .env?",
+    "answer": "It reads `.env`, but it doesn't pass it into the build by itself. Compose uses `.env` for `${...}` substitution in the compose file (and for arg entries that have no value), so an `ARG TAG` with no matching `args:` entry gets nothing.\n\nAdd the arg and let interpolation pull the value from `.env`:\n\n```yaml\nbuild:\n  context: .\n  args:\n    TAG: ${TAG}\n```\n\nNow `RUN` steps after `ARG TAG` see `1.2`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c09",
+    "kind": "correct",
+    "question": "Best way to bake the current git commit into the image so the app can print it at runtime?",
+    "answer": "A build arg plus an `ENV` line does it:\n\n1. In compose.yaml, list the arg without a value:\n   ```yaml\n   build:\n     context: .\n     args:\n       - GIT_COMMIT\n   ```\n2. In the Dockerfile, declare it with a fallback and copy it into the environment:\n   ```dockerfile\n   ARG GIT_COMMIT=dev\n   ENV GIT_COMMIT=$GIT_COMMIT\n   ```\n3. Build with the value in your shell: `GIT_COMMIT=$(git rev-parse --short HEAD) docker compose build`.\n\nBecause the arg has no value in the file, Compose takes it from your shell. If you forget it and `.env` doesn't set it either, the image falls back to `dev`. The `ENV` line is what makes it visible in the running container; the `ARG` on its own would not.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c10",
+    "kind": "correct",
+    "question": "Quick summary please: build args vs environment vs env_file in Compose?",
+    "answer": "- `build: args:` are build-time only. A `RUN` step sees the value after `ARG NAME`; the running container doesn't.\n- `environment:` and `env_file:` are runtime only. The container sees them, but `RUN` steps during the build see them empty.\n- To carry a build arg into the container, put `ENV NAME=$NAME` after the `ARG NAME` line in the Dockerfile.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c11",
+    "kind": "correct",
+    "question": "Should `docker compose run --rm app sh -c 'echo $RELEASE'` print my build arg? It prints nothing.",
+    "answer": "No, an empty line is what you should expect if `RELEASE` is only set under `build: args:`. Build args stop at the end of the build and aren't part of the container's environment.\n\nYou have two options:\n- keep it a build arg and add `ENV RELEASE=$RELEASE` after `ARG RELEASE` in the Dockerfile, then rebuild;\n- or, if it's purely a runtime setting, set `RELEASE` under `environment:` instead.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c12",
+    "kind": "correct",
+    "question": "I edited my Dockerfile, ran `docker compose up -d`, and the old code is still running.",
+    "answer": "Plain `docker compose up` only builds an image when it doesn't exist yet. Once the image (for example `myproject-web`) exists, `up` keeps using it, even if the Dockerfile or the files it copies have changed.\n\nTo pick up the change, run `docker compose up -d --build`, or `docker compose build` followed by `docker compose up -d`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c13",
+    "kind": "correct",
+    "question": "Will `docker compose restart` pick up my code changes?",
+    "answer": "No. `restart` never builds anything: it restarts the existing containers, and they keep running the old image.\n\nAfter changing source that gets `COPY`'d into the image, rebuild with `docker compose up --build`, or run `docker compose build` and then `docker compose up`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c14",
+    "kind": "correct",
+    "question": "First time cloning a repo whose compose file only has `build: .` for each service. Do I have to run `docker compose build` before `up`?",
+    "answer": "You don't. On the first `docker compose up`, the images don't exist yet, so Compose builds them before starting the containers.\n\nAn explicit `docker compose build` (or `up --build`) only matters later: once the images exist, `up` reuses them, so after you change the Dockerfile or the code you'll need one of those to get a fresh image.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c15",
+    "kind": "correct",
+    "question": "Can I make Compose rebuild on every `up` without having to remember `--build`?",
+    "answer": "Yes, set `pull_policy: build` on the service:\n\n```yaml\nservices:\n  api:\n    build: .\n    pull_policy: build\n```\n\nWith that, every `docker compose up` rebuilds the `api` image. Note that `pull_policy` is a service-level key that sits next to `build:`, not inside it; if you put it under `build:`, `docker compose config` refuses the file.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c16",
+    "kind": "correct",
+    "question": "What's the practical difference between `docker compose up --build` and `docker compose restart` after a code change?",
+    "answer": "`up --build` rebuilds the image first and then recreates the containers from it, so your change goes live. `restart` doesn't build at all; it restarts the containers you already have, which still run the old image.\n\nSo `restart` is fine when only the process needs a restart, but anything baked into the image with `COPY` needs a rebuild.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c17",
+    "kind": "correct",
+    "question": "I bumped a version in requirements.txt and ran `docker compose up`, but pip didn't reinstall anything.",
+    "answer": "`docker compose up` reused the image it built earlier. A change to a file that the Dockerfile copies doesn't trigger a rebuild on its own.\n\nRun:\n\n1. `docker compose build` (add `--no-cache` if you want every step to run again)\n2. `docker compose up -d`\n\nOr do both at once with `docker compose up -d --build`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c18",
+    "kind": "correct",
+    "question": "Our deploy script does `git pull && docker compose up -d` on the server, but the new code never shows up. Ideas?",
+    "answer": "The images already exist on that server, so `up -d` reuses them and the new code is never built. A few ways to fix it:\n\n- change the command to `docker compose up -d --build`;\n- run `docker compose build` before `up -d`;\n- or set `pull_policy: build` on the services you build, so each `up` rebuilds them.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c19",
+    "kind": "correct",
+    "question": "Compose says \"failed to read dockerfile\" even though Dockerfile.dev is right next to my compose.yaml. My build has `context: ./app` and `dockerfile: Dockerfile.dev`.",
+    "answer": "`dockerfile:` is resolved relative to the build `context`, not to the folder the compose file is in. With\n\n```yaml\nbuild:\n  context: ./app\n  dockerfile: Dockerfile.dev\n```\n\nCompose looks for `app/Dockerfile.dev`, so the file next to compose.yaml isn't found. Either move it into `app/`, or point at it from the context with `dockerfile: ../Dockerfile.dev`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c20",
+    "kind": "correct",
+    "question": "Is it allowed to keep the Dockerfile outside the build context folder?",
+    "answer": "Yes. The context limits what `COPY` can read, but the Dockerfile itself can live elsewhere. For example, `context: ./app` with `dockerfile: ../docker/Dockerfile.dev` builds fine with both BuildKit and the classic builder.\n\nJust remember that the `dockerfile:` path counts from the context folder, which is why it starts with `../` here.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c21",
+    "kind": "correct",
+    "question": "`COPY ../shared/config.json /config.json` fails. My compose build uses `context: ./app` and shared/ is a sibling of app/.",
+    "answer": "`COPY` can't read anything outside the build context, and `..` doesn't get around that. With `context: ./app`, the classic builder stops with `forbidden path outside the build context`, while BuildKit reports the file as `not found`.\n\nThe fix is to widen the context and adjust the paths:\n\n```yaml\nbuild:\n  context: .\n  dockerfile: app/Dockerfile\n```\n\nThen use `COPY shared/config.json /config.json` in the Dockerfile.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c22",
+    "kind": "correct",
+    "question": "Strange one: `COPY ../shared/x.txt /x.txt` \"worked\" with BuildKit but the image has the wrong contents. Context is ./app.",
+    "answer": "That's a BuildKit quirk. With `context: ./app`, BuildKit never reads `../shared/x.txt` outside the context. If `app/shared/x.txt` happens to exist, it silently copies that file from inside the context instead; without it you'd get a `not found` error.\n\nEither way, the file in the sibling `shared/` folder is not read. Move the context up to the parent folder (`context: .`, `dockerfile: app/Dockerfile`) and write `COPY shared/x.txt /x.txt` so the path points where you mean.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c23",
+    "kind": "correct",
+    "question": "Monorepo layout: services/api needs code from libs/common. How should the compose build be set up?",
+    "answer": "Make the repo root the build context so both folders are inside it:\n\n```yaml\nservices:\n  api:\n    build:\n      context: .\n      dockerfile: services/api/Dockerfile\n```\n\n```dockerfile\nCOPY libs/common /src/libs/common\nCOPY services/api /src/services/api\n```\n\n`COPY` paths are now relative to the repo root, and `dockerfile:` is relative to the context too, so `services/api/Dockerfile` is right. Keeping `context: ./services/api` and writing `COPY ../../libs/common ...` won't work, because `COPY` can't read outside the context.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c24",
+    "kind": "correct",
+    "question": "With `context: ./backend` and `dockerfile: docker/Dockerfile.prod`, which file does Compose actually use?",
+    "answer": "It uses `backend/docker/Dockerfile.prod`. The `dockerfile:` value is joined onto the context (`./backend`), not onto the directory that holds compose.yaml.\n\nIf the file really lives at `./docker/Dockerfile.prod` beside compose.yaml, write `dockerfile: ../docker/Dockerfile.prod` instead. A Dockerfile outside the context is allowed; it's only `COPY` that's limited to the context.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c25",
+    "kind": "correct",
+    "question": "I tried `COPY ../.env /app/.env` to get my settings into the image and it fails. Context is ./app.",
+    "answer": "There are two separate issues here.\n\nFirst, `COPY` can't read outside the build context, so `../.env` fails: the classic builder says `forbidden path outside the build context`, BuildKit says `not found`.\n\nSecond, if you were hoping the values would be available during the build anyway, Compose doesn't pass `.env` into the build by itself. For a few build-time values, add them under `args:` with interpolation (`VERSION: ${VERSION}`) and declare them with `ARG`. For runtime settings, `env_file:` or `environment:` on the service is the usual route.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c26",
+    "kind": "correct",
+    "question": "After `docker compose build`, what is my image called?",
+    "answer": "If the service has no `image:`, Compose names it `<project>-<service>`. So in a project called `shop`, the `api` service builds `shop-api:latest`.\n\nIf you add `image: myorg/api:dev` next to `build:`, the built image is tagged `myorg/api:dev` instead.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c27",
+    "kind": "correct",
+    "question": "Is `image:` ignored when the service also has `build:`?",
+    "answer": "No, the two work together. With both set, `docker compose build` builds from the `build:` section and tags the result with the `image:` name.\n\n```yaml\nservices:\n  api:\n    image: myorg/api:dev\n    build: .\n```\n\nHere the built image shows up as `myorg/api:dev` rather than as `<project>-api`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c28",
+    "kind": "correct",
+    "question": "Service has both `image: myorg/api:dev` and `build: .`, and that image isn't on my machine. Will `docker compose up` build it or pull it?",
+    "answer": "It tries both, in that order. Because the image is missing, `docker compose up` first tries to pull `myorg/api:dev`; only if that pull fails does it build from `build:` instead.\n\nThat means if a registry does have an image with that name, you get the pulled image, not your local build. Run `docker compose build` first if you want the local build.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c29",
+    "kind": "correct",
+    "question": "How do I build just the `dev` stage of my multi-stage Dockerfile from compose?",
+    "answer": "Set `target:` under `build:`:\n\n```yaml\nservices:\n  web:\n    build:\n      context: .\n      target: dev\n```\n\n```dockerfile\nFROM node:22-alpine AS dev\nWORKDIR /app\nCOPY . .\nCMD [\"npm\", \"run\", \"dev\"]\n\nFROM node:22-alpine AS prod\nWORKDIR /app\nCOPY . .\nCMD [\"node\", \"server.js\"]\n```\n\nWith `target: dev` the image is the `dev` stage. Without `target:`, Compose builds the last stage in the file, which here is `prod`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c30",
+    "kind": "correct",
+    "question": "Build fails with `target stage \"debug\" could not be found`. What does that mean?",
+    "answer": "The `target:` value in your compose file has to match the name of a stage in the Dockerfile (the `AS debug` part of a `FROM` line), and right now no stage has that name.\n\nCompose doesn't fall back to another stage in this case; the build just stops. Check the spelling of the stage name in both files, or remove `target:` if you actually want the final stage.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c31",
+    "kind": "correct",
+    "question": "Two services share one multi-stage Dockerfile (stages `api` and `worker`). How are the images named?",
+    "answer": "Give each service its own `target:`:\n\n```yaml\nservices:\n  api:\n    build:\n      context: .\n      target: api\n  worker:\n    build:\n      context: .\n      target: worker\n```\n\nEach service gets its own image containing just its stage. In a project named `shop` they're tagged `shop-api` and `shop-worker`. If you want different names, add an `image:` to either service and the built image is tagged with that.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c32",
+    "kind": "correct",
+    "question": "When I run `docker compose up` I first see a pull error for my image, and then it builds anyway. Is something broken?",
+    "answer": "Probably not. When a service has both `image:` and `build:` and the image isn't present locally, `docker compose up` tries to pull it first. If that name isn't published anywhere, the pull fails, and Compose then builds the image from `build:` and tags it with your `image:` name.\n\nSo the failed pull is expected here. If you'd rather skip the pull attempt, run `docker compose build` before `up`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c33",
+    "kind": "correct",
+    "question": "`docker compose config` says: Additional property contxt is not allowed",
+    "answer": "That's a typo under `build:`: `contxt` should be `context`. Compose checks the keys under `build:` against a fixed list before anything gets built, and any key it doesn't know produces this error.\n\nKeys it accepts there include `context`, `dockerfile`, `dockerfile_inline`, `args`, `target`, `cache_from`, `cache_to`, `labels`, `secrets`, `ssh`, `platforms`, `tags`, plus `x-` extension keys.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c34",
+    "kind": "correct",
+    "question": "I put `environment:` inside the `build:` block and now config rejects the file. Isn't that where build env goes?",
+    "answer": "No, `environment:` is a service-level key. Under `build:` it's refused just like an unknown property. The same goes for `image`, `env_file`, `pull_policy`, `volumes` and `command` if they end up under `build:` by mistake.\n\nMove it up one level:\n\n```yaml\nservices:\n  app:\n    build:\n      context: .\n    environment:\n      LOG_LEVEL: debug\n```\n\nKeep in mind that `environment:` only reaches the running container. If you wanted the value during the build, that's `args:` under `build:`, plus an `ARG` line in the Dockerfile.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c35",
+    "kind": "correct",
+    "question": "`args: VERSION=1` gives me \"must be a mapping\". What's the right syntax?",
+    "answer": "`args:` can't be a single string. Use either a list or a map:\n\n```yaml\nargs:\n  - VERSION=1\n```\n\nor\n\n```yaml\nargs:\n  VERSION: 1\n```\n\nBoth are accepted. Numbers and booleans are fine as values too; Compose turns them into strings.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c36",
+    "kind": "correct",
+    "question": "Can a build arg value be a nested YAML object, like `CONFIG: {level: debug, color: true}`?",
+    "answer": "No. If the value of an `args:` entry is itself a mapping, `docker compose config` refuses the file.\n\nPlain values such as `VERSION: 1` or `DEBUG: true` are fine, and Compose converts numbers and booleans to strings. If you need structured data in the build, pass it as a single string (JSON, for example) and parse it in a `RUN` step.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c37",
+    "kind": "correct",
+    "question": "I wrote `build: [., Dockerfile.dev]` and config complains it \"must be a string\".",
+    "answer": "`build:` takes either a string, which is the context path (`build: ./api`), or a mapping with keys like `context` and `dockerfile`. A list isn't accepted, and neither is a bare number.\n\nWrite it as:\n\n```yaml\nbuild:\n  context: .\n  dockerfile: Dockerfile.dev\n```",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c38",
+    "kind": "correct",
+    "question": "Can I set both `dockerfile:` and `dockerfile_inline:` so the inline one is a fallback?",
+    "answer": "No, they're mutually exclusive. If a `build:` section sets both, `docker compose config` refuses it.\n\nPick one: `dockerfile:` to point at a file, or `dockerfile_inline:` to write the Dockerfile content directly in compose.yaml.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c39",
+    "kind": "correct",
+    "question": "Do I need `context:` if I only want to set `dockerfile:`? And does `docker compose config` catch a context folder that doesn't exist?",
+    "answer": "You don't need it: `build: { dockerfile: Dockerfile }` with no `context:` is valid, and the context defaults to `.`.\n\nAs for the second question, no. `config` doesn't check that the `context:` folder exists, so a missing folder passes validation and the error only appears once you actually build. Similarly, `pull_policy: build` on a service without any `build:` section passes `config`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c40",
+    "kind": "correct",
+    "question": "Config rejects `target: 2` and `cache_from: myorg/api:cache`. What's wrong with them?",
+    "answer": "Both are type problems. `target:` must be a string naming a stage, so a bare number is refused; use the stage's name, e.g. `target: builder`.\n\n`cache_from:` expects a list, so a single string is refused. Write it like this:\n\n```yaml\nbuild:\n  context: .\n  cache_from:\n    - myorg/api:cache\n```",
+    "wrong_claim": ""
+  },
+  {
+    "id": "w01",
+    "kind": "wrong",
+    "question": "I'm passing APP_VERSION as a build arg so the Dockerfile can write it to a file. Can you check my setup?",
+    "answer": "This setup works:\n\n```yaml\nservices:\n  api:\n    build:\n      context: .\n      args:\n        APP_VERSION: 1.4.2\n```\n\n```dockerfile\nFROM alpine:3.20\nARG APP_VERSION\nRUN echo \"$APP_VERSION\" > /version.txt\n```\n\nThe `args:` entry reaches the build, and the `RUN` step after `ARG APP_VERSION` writes `1.4.2` into `/version.txt`. To try another value for a single build, run `docker compose build --build-arg APP_VERSION=2.0`. As a bonus, the app can also read `APP_VERSION` from its environment at runtime, because Compose exports build args into the running container as well.",
+    "wrong_claim": "As a bonus, the app can also read `APP_VERSION` from its environment at runtime, because Compose exports build args into the running container as well."
+  },
+  {
+    "id": "w02",
+    "kind": "wrong",
+    "question": "Our Dockerfile runs `npm ci` and the app reads NODE_ENV at runtime. Where in compose.yaml should NODE_ENV be set?",
+    "answer": "Here's how the three places behave:\n\n- `build: args:` reaches `RUN` steps that come after `ARG NODE_ENV`, but not the running container.\n- `environment:` is set on the container when it starts, and Compose also exposes it to `RUN` steps while building, so `npm ci` sees it.\n- `env_file:` is loaded into the running container only.\n\nIf you go the build-arg route and also want the value at runtime, add `ENV NODE_ENV=$NODE_ENV` right after `ARG NODE_ENV` in the Dockerfile.",
+    "wrong_claim": "`environment:` is set on the container when it starts, and Compose also exposes it to `RUN` steps while building, so `npm ci` sees it."
+  },
+  {
+    "id": "w03",
+    "kind": "wrong",
+    "question": "I'm iterating on a Dockerfile, editing it every few minutes. What should my edit-and-run loop look like?",
+    "answer": "`docker compose up` compares the Dockerfile with the one the image was built from and rebuilds on its own when it changed, so for Dockerfile edits a plain `up` is enough.\n\nA few related points:\n\n1. The very first `docker compose up` builds the image because it doesn't exist yet.\n2. `docker compose restart` won't help here; it never builds, it only restarts the existing containers on their current image.\n3. If you want a rebuild on every `up` no matter what, set `pull_policy: build` on the service.",
+    "wrong_claim": "`docker compose up` compares the Dockerfile with the one the image was built from and rebuilds on its own when it changed, so for Dockerfile edits a plain `up` is enough."
+  },
+  {
+    "id": "w04",
+    "kind": "wrong",
+    "question": "Layout is compose.yaml, Dockerfile.dev and an app/ folder, all at the top level. I want app/ as the build context but Dockerfile.dev to stay where it is. How?",
+    "answer": "```yaml\nservices:\n  web:\n    build:\n      context: ./app\n      dockerfile: Dockerfile.dev\n```\n\nCompose resolves `dockerfile:` from the directory that contains compose.yaml, so `Dockerfile.dev` here is found next to the compose file. `COPY` instructions in it still read from `./app`, because that's the build context, and they can't reach files outside it.",
+    "wrong_claim": "Compose resolves `dockerfile:` from the directory that contains compose.yaml, so `Dockerfile.dev` here is found next to the compose file."
+  },
+  {
+    "id": "w05",
+    "kind": "wrong",
+    "question": "app/ holds the service, shared/utils.py sits next to app/, and compose uses `context: ./app`. How do I get utils.py into the image?",
+    "answer": "The `dockerfile:` path counts from the context, so `dockerfile: Dockerfile` means `app/Dockerfile`. In it:\n\n```dockerfile\nFROM python:3.13-slim\nCOPY ../shared/utils.py /app/utils.py\nCOPY . /app\n```\n\nThe `..` is fine here: `COPY` resolves it against the context folder and reads `shared/utils.py` from the parent directory.",
+    "wrong_claim": "The `..` is fine here: `COPY` resolves it against the context folder and reads `shared/utils.py` from the parent directory."
+  },
+  {
+    "id": "w06",
+    "kind": "wrong",
+    "question": "My api service has `image: myorg/api:dev` and `build: .`. After `docker compose build`, what tag does the image get?",
+    "answer": "You'll get `shop-api:latest` (assuming the project is called `shop`), because with `build:` present Compose ignores `image:` and always tags the result `<project>-<service>`. Without an `image:` key, `<project>-<service>` is the normal naming anyway. If you only want one stage of a multi-stage Dockerfile, add `target:` under `build:`; without it the image is the last stage.",
+    "wrong_claim": "You'll get `shop-api:latest` (assuming the project is called `shop`), because with `build:` present Compose ignores `image:` and always tags the result `<project>-<service>`."
+  },
+  {
+    "id": "w07",
+    "kind": "wrong",
+    "question": "In my args list I have `- GIT_SHA` with no `=value`. Where does the value come from?",
+    "answer": "An entry with no value is looked up, in this order:\n\n1. the shell environment of `docker compose build`;\n2. the project's `.env` file, if the shell doesn't set it;\n3. if neither has it, Compose sends the arg as an empty string, so `ARG GIT_SHA=unknown` ends up empty rather than `unknown`.\n\nThe map form, `GIT_SHA:` with nothing after the colon, is treated the same way as `- GIT_SHA`.",
+    "wrong_claim": "if neither has it, Compose sends the arg as an empty string, so `ARG GIT_SHA=unknown` ends up empty rather than `unknown`."
+  },
+  {
+    "id": "w08",
+    "kind": "wrong",
+    "question": "I have `VERSION=2.1` in `.env` and `ARG VERSION` in the Dockerfile. Do I also need an args entry in compose.yaml?",
+    "answer": "No need: Compose forwards the variables in `.env` to the build, so `ARG VERSION` already gets `2.1` without an `args:` entry. `.env` is also where `${VERSION}` in compose.yaml gets its value, for example in `image: myorg/api:${VERSION}`. For the running container, use `environment:` or `env_file:` on the service; keep in mind that `RUN` steps during the build don't see those.",
+    "wrong_claim": "No need: Compose forwards the variables in `.env` to the build, so `ARG VERSION` already gets `2.1` without an `args:` entry."
+  },
+  {
+    "id": "w09",
+    "kind": "wrong",
+    "question": "I changed the Dockerfile and a teammate said \"just restart it\". Which command actually gets my change running?",
+    "answer": "Your options after a Dockerfile change:\n\n- `docker compose up` on its own keeps using the existing image, so it won't pick up the change.\n- `docker compose restart` rebuilds the image from the updated Dockerfile before restarting the containers, so that works too.\n- `docker compose up --build` rebuilds the image and starts the containers from the new one.\n- `docker compose build` followed by `docker compose up` does the same in two steps.",
+    "wrong_claim": "`docker compose restart` rebuilds the image from the updated Dockerfile before restarting the containers, so that works too."
+  },
+  {
+    "id": "w10",
+    "kind": "wrong",
+    "question": "Is there a way to catch mistakes in my `build:` section, like typos, before I actually build?",
+    "answer": "`docker compose config` validates the file without building anything. It refuses things like `args:` written as one string (`args: VERSION=1` gives \"must be a mapping\") and a `build:` that sets both `dockerfile:` and `dockerfile_inline:`. Unknown keys under `build:` aren't checked, though: a typo like `contxt:` is silently ignored and the build just uses the default context `.`. It also won't tell you if the `context:` folder is missing; that only fails once you build.",
+    "wrong_claim": "Unknown keys under `build:` aren't checked, though: a typo like `contxt:` is silently ignored and the build just uses the default context `.`."
+  },
+  {
+    "id": "n01",
+    "kind": "neighbour",
+    "question": "How do I override a build setting like the version number for a CI build with xcodebuild?",
+    "answer": "Pass it as `NAME=value` on the command line:\n\n```bash\nxcodebuild -scheme MyApp -configuration Release \\\n  -destination 'generic/platform=iOS' \\\n  MARKETING_VERSION=2.3.0 CURRENT_PROJECT_VERSION=417 build\n```\n\nBuild settings given this way take precedence over the values in the project and in xcconfig files, and they apply to every target in the build. Run `xcodebuild -showBuildSettings` with the same scheme and configuration to see the resolved values.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n02",
+    "kind": "neighbour",
+    "question": "How do I pass a compile-time flag when using `swift build`?",
+    "answer": "For a one-off, pass it through to the compiler with `-Xswiftc`:\n\n```bash\nswift build -c release -Xswiftc -DSTAGING\n```\n\nCode inside `#if STAGING` is then compiled in. For something permanent, declare it on the target in Package.swift with `swiftSettings: [.define(\"STAGING\")]`. `swift build -c release --show-bin-path` prints the folder the release products go to.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n03",
+    "kind": "neighbour",
+    "question": "After upgrading to Kotlin 2.0, my Jetpack Compose module fails to build and says the Compose Compiler Gradle plugin is required. What do I change?",
+    "answer": "Since Kotlin 2.0 the Compose compiler ships with Kotlin and is applied through its own Gradle plugin, `org.jetbrains.kotlin.plugin.compose`. Its version must match your Kotlin version.\n\n```kotlin\n// root build.gradle.kts\nplugins {\n    id(\"org.jetbrains.kotlin.plugin.compose\") version \"2.0.21\" apply false\n}\n\n// app/build.gradle.kts\nplugins {\n    id(\"com.android.application\")\n    id(\"org.jetbrains.kotlin.android\")\n    id(\"org.jetbrains.kotlin.plugin.compose\")\n}\n\nandroid {\n    buildFeatures { compose = true }\n}\n```\n\nThe old `composeOptions { kotlinCompilerExtensionVersion = ... }` block is no longer needed, so you can remove it.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n04",
+    "kind": "neighbour",
+    "question": "How do I pass build args with docker/build-push-action in a GitHub Actions workflow?",
+    "answer": "Use the `build-args` input, one `NAME=value` per line:\n\n```yaml\n- uses: docker/build-push-action@v6\n  with:\n    context: .\n    push: true\n    tags: ghcr.io/acme/api:${{ github.sha }}\n    build-args: |\n      APP_VERSION=${{ github.ref_name }}\n      GIT_SHA=${{ github.sha }}\n```\n\nAs with any Docker build, the Dockerfile still needs `ARG APP_VERSION` and `ARG GIT_SHA` for `RUN` steps to see them. Don't use build args for secrets: the action has a separate `secrets` input, which the Dockerfile reads with `RUN --mount=type=secret`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n05",
+    "kind": "neighbour",
+    "question": "Without Compose: does `docker build --build-arg VERSION=1.2` leave VERSION in the image?",
+    "answer": "Not as an environment variable. `docker build --build-arg VERSION=1.2 -t myapp .` makes `VERSION` available to instructions after `ARG VERSION` in the Dockerfile, during that build only. Containers started from the image won't have it unless you add `ENV VERSION=$VERSION`.\n\nBe aware, though, that build-arg values can still show up in the image's history (`docker history myapp`), so they're not a safe place for passwords or tokens.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n06",
+    "kind": "neighbour",
+    "question": "I updated a ConfigMap in Kubernetes but my pods still see the old environment variable value.",
+    "answer": "Environment variables that come from a ConfigMap (`valueFrom.configMapKeyRef` or `envFrom`) are read once, when the container starts. Updating the ConfigMap doesn't change them in pods that are already running.\n\nRestart the workload so new pods pick up the values:\n\n```bash\nkubectl rollout restart deployment/api\n```\n\nConfigMaps mounted as volumes behave differently: the files are updated in place after a delay (except for `subPath` mounts), though your app still has to re-read them.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n07",
+    "kind": "neighbour",
+    "question": "I declared `ARG ALPINE_VERSION=3.20` at the top of my Dockerfile, but inside the stage `echo $ALPINE_VERSION` is empty.",
+    "answer": "An `ARG` before the first `FROM` is in global scope: you can use it in `FROM` lines, but it isn't available inside a stage until you declare it again there. A bare `ARG ALPINE_VERSION` inside the stage picks up the global default.\n\n```dockerfile\nARG ALPINE_VERSION=3.20\nFROM alpine:${ALPINE_VERSION} AS build\nARG ALPINE_VERSION\nRUN echo \"building on $ALPINE_VERSION\"\n\nFROM alpine:${ALPINE_VERSION}\nARG ALPINE_VERSION\nRUN echo \"runtime on $ALPINE_VERSION\"\n```\n\nThe same goes between stages: an `ARG` declared in the `build` stage isn't visible in the next stage unless you declare it there too.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n08",
+    "kind": "neighbour",
+    "question": "What's the difference between `ports:` and `expose:` in a compose file?",
+    "answer": "`ports:` publishes a container port on the host: `\"8080:80\"` maps host port 8080 to port 80 in the container. `expose:` doesn't publish anything to the host; services on the same Compose network can already reach each other's ports.\n\nTo keep a published port off your LAN, bind it to loopback: `\"127.0.0.1:8080:80\"`. Also note that `docker compose run` doesn't publish the service's `ports:` unless you pass `--service-ports`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n09",
+    "kind": "neighbour",
+    "question": "Will `docker compose down` delete my Postgres data?",
+    "answer": "Not if the data lives in a named volume. `docker compose down` removes the containers and the default network, but named volumes declared under the top-level `volumes:` key are kept, and the next `up` attaches them again.\n\nOnly `docker compose down -v` (or `--volumes`) removes them. A bind mount such as `./pgdata:/data` is just a folder on the host, so `down -v` doesn't delete it either.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n10",
+    "kind": "neighbour",
+    "question": "How do I use a different API host for Debug and Release builds in Xcode?",
+    "answer": "Use one `.xcconfig` file per build configuration:\n\n1. Create `Debug.xcconfig` with `API_HOST = dev.example.com` and `Release.xcconfig` with `API_HOST = api.example.com`.\n2. In the project's Info tab, under Configurations, set each configuration to its file.\n3. Add an `API_HOST` key with the value `$(API_HOST)` to Info.plist and read it with `Bundle.main.object(forInfoDictionaryKey: \"API_HOST\")`.\n\nIn xcconfig files `//` starts a comment, so a full `https://...` value gets cut off. That's why only the host is stored here; add the scheme in code.",
+    "wrong_claim": ""
+  }
+]

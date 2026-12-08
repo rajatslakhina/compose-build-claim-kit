@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="328" viewBox="0 0 1000 328">
+<rect width="1000" height="328" fill="#ffffff"/>
+<rect x="10" y="10" width="980" height="308" rx="10" fill="#0d1117"/>
+<text x="30" y="36" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#e6edf3">Quality&#160;gates&#160;&#8212;&#160;measured</text>
+<text x="30" y="62" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">$&#160;swift&#160;build&#160;--build-tests</text>
+<text x="30" y="79" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">Build&#160;complete:&#160;0&#160;errors,&#160;0&#160;warnings</text>
+<text x="30" y="96" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">$&#160;swift&#160;test&#160;--enable-code-coverage&#160;--no-parallel</text>
+<text x="30" y="113" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">Test&#160;run&#160;with&#160;35&#160;tests&#160;in&#160;8&#160;suites&#160;passed</text>
+<text x="30" y="130" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">$&#160;xcrun&#160;llvm-cov&#160;report&#160;...</text>
+<text x="30" y="147" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">23&#160;library&#160;files:&#160;100.00%&#160;lines&#160;(1715),&#160;100.00%&#160;functions&#160;(522),&#160;99.63%&#160;regions</text>
+<text x="30" y="164" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">$&#160;swiftlint&#160;lint&#160;--strict&#160;&#160;&#160;(SwiftLint&#160;0.63.2)</text>
+<text x="30" y="181" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">Done&#160;linting!&#160;Found&#160;0&#160;violations,&#160;0&#160;serious.</text>
+<text x="30" y="198" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">Oracle:&#160;30&#160;build&#160;cases&#160;x&#160;2&#160;builders,&#160;22&#160;config&#160;cases,&#160;39&#160;build:&#160;keys;&#160;parity&#160;19&#160;of&#160;19&#160;cases,&#160;39&#160;of&#160;39&#160;keys</text>
+<text x="30" y="215" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e3b341">Blind&#160;sets&#160;1+2&#160;before&#160;tuning:&#160;4/40&#160;and&#160;4/30&#160;correct&#160;flagged,&#160;5/10&#160;and&#160;5/10&#160;caught;&#160;set&#160;3&#160;once:&#160;2/40,&#160;6/10</text>
+<text x="30" y="232" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e3b341">Probe&#160;set&#160;(16&#160;true&#160;statements&#160;outside&#160;the&#160;fact&#160;sheet):&#160;12&#160;flagged,&#160;fixed&#160;by&#160;family&#160;-&gt;&#160;0</text>
+<text x="30" y="249" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e3b341">Blind&#160;set&#160;4,&#160;held&#160;back,&#160;measured&#160;once:&#160;3&#160;of&#160;40&#160;correct&#160;flagged,&#160;4&#160;of&#160;10&#160;caught,&#160;0&#160;of&#160;10&#160;neighbours&#160;read</text>
+<text x="30" y="266" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">Blind&#160;set&#160;5,&#160;held&#160;back&#160;to&#160;the&#160;end,&#160;measured&#160;once:&#160;1&#160;of&#160;40&#160;correct&#160;flagged,&#160;4&#160;of&#160;5&#160;caught,&#160;0&#160;of&#160;5&#160;neighbours&#160;read</text>
+<text x="30" y="283" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">After&#160;fixes:&#160;sets&#160;1-5&#160;flag&#160;0&#160;correct&#160;answers;&#160;catch&#160;10,&#160;10,&#160;9,&#160;6&#160;of&#160;10&#160;and&#160;4&#160;of&#160;5</text>
+<text x="30" y="300" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">Cross-kit:&#160;siblings&#160;flag&#160;2&#160;correct&#160;answers&#160;(Volume,&#160;Dockerignore&#160;kits;&#160;open);&#160;this&#160;kit&#160;reads&#160;0&#160;of&#160;963&#160;sibling&#160;answers</text>
+<text x="30" y="317" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">Linux&#160;(swift:6.0):&#160;0&#160;diagnostics,&#160;all&#160;tests&#160;pass,&#160;demo&#160;output&#160;md5-identical&#160;to&#160;macOS</text>
+</svg>

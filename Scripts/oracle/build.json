@@ -1,0 +1,1948 @@
+[
+ {
+  "case": "args-build-only",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[hello] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk71959_default  Creating",
+     " Network cbk71959_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "args-build-only",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 98d53349da87",
+     " ---> Removed intermediate container 98d53349da87",
+     " ---> 770e2a59b42d",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in fd2f22fc7915",
+     " ---> Removed intermediate container fd2f22fc7915",
+     " ---> a41671295c0e",
+     "Successfully built a41671295c0e",
+     "Successfully tagged cbk60400-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[hello] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk60400_default  Creating",
+     " Network cbk60400_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "arg-into-env",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[hello] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[hello] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk6358_default  Creating",
+     " Network cbk6358_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "arg-into-env",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in a79e1c5ebf46",
+     " ---> Removed intermediate container a79e1c5ebf46",
+     " ---> 52dc1e4bff1d",
+     "Step 6/6 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 7d6f10f8ff85",
+     " ---> Removed intermediate container 7d6f10f8ff85",
+     " ---> 957a395c2357",
+     "Successfully built 957a395c2357",
+     "Successfully tagged cbk48025-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[hello] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[hello] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk48025_default  Creating",
+     " Network cbk48025_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "environment-runtime-only",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[prod] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk18611_default  Creating",
+     " Network cbk18611_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "environment-runtime-only",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 8c83089b5c34",
+     " ---> Removed intermediate container 8c83089b5c34",
+     " ---> 950fa93f99b4",
+     "Step 4/4 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 62a00e8bdfa9",
+     " ---> Removed intermediate container 62a00e8bdfa9",
+     " ---> c43019c0c4ba",
+     "Successfully built c43019c0c4ba",
+     "Successfully tagged cbk40500-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[prod] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk40500_default  Creating",
+     " Network cbk40500_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "env-file-runtime-only",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[1] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk3238_default  Creating",
+     " Network cbk3238_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "env-file-runtime-only",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 146256917dc8",
+     " ---> Removed intermediate container 146256917dc8",
+     " ---> dd5c42df8054",
+     "Step 4/4 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in b4e719d17698",
+     " ---> Removed intermediate container b4e719d17698",
+     " ---> 433528b3a2b1",
+     "Successfully built 433528b3a2b1",
+     "Successfully tagged cbk50887-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[1] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk50887_default  Creating",
+     " Network cbk50887_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "arg-without-declaration",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk54436_default  Creating",
+     " Network cbk54436_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "arg-without-declaration",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Removed intermediate container b9a3b85eb7b9",
+     " ---> 7db4542b9462",
+     "Step 4/4 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in d539aef2c22f",
+     " ---> Removed intermediate container d539aef2c22f",
+     " ---> 38981121f995",
+     "[Warning] One or more build-args [X] were not consumed",
+     "Successfully built 38981121f995",
+     "Successfully tagged cbk50897-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk50897_default  Creating",
+     " Network cbk50897_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "proxy-arg-without-declaration",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[http://proxy.invalid:3128]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk95628_default  Creating",
+     " Network cbk95628_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "proxy-arg-without-declaration",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in a050761c3d1b",
+     " ---> Removed intermediate container a050761c3d1b",
+     " ---> 5cb9ae98f6a3",
+     "Step 4/4 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 060ca7d6b12c",
+     " ---> Removed intermediate container 060ca7d6b12c",
+     " ---> 60b1f3969917",
+     "Successfully built 60b1f3969917",
+     "Successfully tagged cbk46302-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[http://proxy.invalid:3128]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk46302_default  Creating",
+     " Network cbk46302_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "build-arg-cli-overrides",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache --build-arg V=cli",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[cli] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk76564_default  Creating",
+     " Network cbk76564_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "build-arg-cli-overrides",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache --build-arg V=cli",
+    "exit": 0,
+    "output": [
+     " ---> Running in 894b997892af",
+     " ---> Removed intermediate container 894b997892af",
+     " ---> a5da1558da82",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 2193497ab20d",
+     " ---> Removed intermediate container 2193497ab20d",
+     " ---> 5d2fb96a5307",
+     "Successfully built 5d2fb96a5307",
+     "Successfully tagged cbk392-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[cli] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk392_default  Creating",
+     " Network cbk392_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "novalue-list-shell",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[fromshell] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk74154_default  Creating",
+     " Network cbk74154_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "novalue-list-shell",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 986795a08166",
+     " ---> Removed intermediate container 986795a08166",
+     " ---> 2e66acb928b5",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 0378018abdf2",
+     " ---> Removed intermediate container 0378018abdf2",
+     " ---> 2b8dba49d6fd",
+     "Successfully built 2b8dba49d6fd",
+     "Successfully tagged cbk8927-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[fromshell] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk8927_default  Creating",
+     " Network cbk8927_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "novalue-map-shell",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[fromshell] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk69038_default  Creating",
+     " Network cbk69038_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "novalue-map-shell",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in da301def86e1",
+     " ---> Removed intermediate container da301def86e1",
+     " ---> 05fdd0bb0459",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in ac2807cd0c91",
+     " ---> Removed intermediate container ac2807cd0c91",
+     " ---> 31a51ecde0e4",
+     "Successfully built 31a51ecde0e4",
+     "Successfully tagged cbk94197-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[fromshell] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk94197_default  Creating",
+     " Network cbk94197_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "novalue-list-dotenv",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[fromdotenv] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk32319_default  Creating",
+     " Network cbk32319_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "novalue-list-dotenv",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 3bc8c89107fb",
+     " ---> Removed intermediate container 3bc8c89107fb",
+     " ---> b9a7dd1548c7",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in b6147b75d36a",
+     " ---> Removed intermediate container b6147b75d36a",
+     " ---> 3a2aeccd7993",
+     "Successfully built 3a2aeccd7993",
+     "Successfully tagged cbk95449-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[fromdotenv] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk95449_default  Creating",
+     " Network cbk95449_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "novalue-map-dotenv",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[fromdotenv] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk49038_default  Creating",
+     " Network cbk49038_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "novalue-map-dotenv",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 1660daac8fa6",
+     " ---> Removed intermediate container 1660daac8fa6",
+     " ---> 0e915e471079",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 77df3a960547",
+     " ---> Removed intermediate container 77df3a960547",
+     " ---> d486b53c1cd4",
+     "Successfully built d486b53c1cd4",
+     "Successfully tagged cbk5231-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[fromdotenv] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk5231_default  Creating",
+     " Network cbk5231_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "novalue-list-neither",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[dfdefault] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk49229_default  Creating",
+     " Network cbk49229_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "novalue-list-neither",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 8faaf26e7570",
+     " ---> Removed intermediate container 8faaf26e7570",
+     " ---> bad486467955",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 1dce50ad8de3",
+     " ---> Removed intermediate container 1dce50ad8de3",
+     " ---> a4f452ac37bf",
+     "Successfully built a4f452ac37bf",
+     "Successfully tagged cbk79121-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[dfdefault] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk79121_default  Creating",
+     " Network cbk79121_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "novalue-map-neither",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[dfdefault] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk85242_default  Creating",
+     " Network cbk85242_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "novalue-map-neither",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in fe1cce227474",
+     " ---> Removed intermediate container fe1cce227474",
+     " ---> 022437e4b444",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 66812dce2107",
+     " ---> Removed intermediate container 66812dce2107",
+     " ---> 679fbcecbcfb",
+     "Successfully built 679fbcecbcfb",
+     "Successfully tagged cbk69848-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[dfdefault] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk69848_default  Creating",
+     " Network cbk69848_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "dotenv-not-in-build",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk11574_default  Creating",
+     " Network cbk11574_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "dotenv-not-in-build",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in cf000142ed95",
+     " ---> Removed intermediate container cf000142ed95",
+     " ---> d4a43970801f",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in a471504bf0df",
+     " ---> Removed intermediate container a471504bf0df",
+     " ---> f3d569ed26d7",
+     "Successfully built f3d569ed26d7",
+     "Successfully tagged cbk53240-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk53240_default  Creating",
+     " Network cbk53240_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "dotenv-interpolated-arg",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[fromdotenv] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk97344_default  Creating",
+     " Network cbk97344_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "dotenv-interpolated-arg",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 75e0ffcb83f0",
+     " ---> Removed intermediate container 75e0ffcb83f0",
+     " ---> 3177616fc752",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 3d192d264ac8",
+     " ---> Removed intermediate container 3d192d264ac8",
+     " ---> 284daad39b8a",
+     "Successfully built 284daad39b8a",
+     "Successfully tagged cbk53707-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "BUILD GREETING=[] APP_MODE=[] EF=[] X=[] V=[fromdotenv] GIT_SHA=[] HTTP_PROXY=[]",
+     "RUNTIME GREETING=[] APP_MODE=[] EF=[] X=[] V=[] GIT_SHA=[] HTTP_PROXY=[]",
+     " Network cbk53707_default  Creating",
+     " Network cbk53707_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "up-reuses-image",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose up",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "Attaching to web-1",
+     "web-1  | v1",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " web  Built",
+     " Network cbk88405_default  Creating",
+     " Network cbk88405_default  Created",
+     " Container cbk88405-web-1  Creating",
+     " Container cbk88405-web-1  Created"
+    ]
+   },
+   {
+    "step": "echo v2 > msg.txt",
+    "exit": 0,
+    "output": []
+   },
+   {
+    "step": "docker compose up",
+    "exit": 0,
+    "output": [
+     "Attaching to web-1",
+     "web-1  | v1",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " Container cbk88405-web-1  Created"
+    ]
+   },
+   {
+    "step": "docker compose restart web",
+    "exit": 0,
+    "output": [
+     "Container cbk88405-web-1  Restarting",
+     " Container cbk88405-web-1  Started"
+    ]
+   },
+   {
+    "step": "docker compose logs --no-log-prefix web",
+    "exit": 0,
+    "output": [
+     "v1",
+     "v1",
+     "v1"
+    ]
+   },
+   {
+    "step": "docker compose up --build",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Attaching to web-1",
+     "web-1  | v2",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " web  Built",
+     " Container cbk88405-web-1  Recreate",
+     " Container cbk88405-web-1  Recreated"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "up-reuses-image",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose up",
+    "exit": 0,
+    "output": [
+     "Successfully tagged cbk72918-web:latest",
+     "Attaching to web-1",
+     "web-1  | v1",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built",
+     " Network cbk72918_default  Creating",
+     " Network cbk72918_default  Created",
+     " Container cbk72918-web-1  Creating",
+     " Container cbk72918-web-1  Created"
+    ]
+   },
+   {
+    "step": "echo v2 > msg.txt",
+    "exit": 0,
+    "output": []
+   },
+   {
+    "step": "docker compose up",
+    "exit": 0,
+    "output": [
+     "Attaching to web-1",
+     "web-1  | v1",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " Container cbk72918-web-1  Created"
+    ]
+   },
+   {
+    "step": "docker compose restart web",
+    "exit": 0,
+    "output": [
+     "Container cbk72918-web-1  Restarting",
+     " Container cbk72918-web-1  Started"
+    ]
+   },
+   {
+    "step": "docker compose logs --no-log-prefix web",
+    "exit": 0,
+    "output": [
+     "v1",
+     "v1",
+     "v1"
+    ]
+   },
+   {
+    "step": "docker compose up --build",
+    "exit": 0,
+    "output": [
+     " ---> 700cc64d93b2",
+     "Successfully built 700cc64d93b2",
+     "Successfully tagged cbk72918-web:latest",
+     "Attaching to web-1",
+     "web-1  | v2",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built",
+     " Container cbk72918-web-1  Recreate",
+     " Container cbk72918-web-1  Recreated"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "up-builds-missing",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker image ls --format '{{.Repository}}' | grep -c -- '-web$' || true",
+    "exit": 0,
+    "output": [
+     "0"
+    ]
+   },
+   {
+    "step": "docker compose up",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "Attaching to web-1",
+     "web-1  | v1",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " web  Built",
+     " Network cbk59827_default  Creating",
+     " Network cbk59827_default  Created",
+     " Container cbk59827-web-1  Creating",
+     " Container cbk59827-web-1  Created"
+    ]
+   },
+   {
+    "step": "docker image ls --format '{{.Repository}}:{{.Tag}}' | grep -- '-web' || true",
+    "exit": 0,
+    "output": [
+     "cbk59827-web:latest"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "up-builds-missing",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker image ls --format '{{.Repository}}' | grep -c -- '-web$' || true",
+    "exit": 0,
+    "output": [
+     "0"
+    ]
+   },
+   {
+    "step": "docker compose up",
+    "exit": 0,
+    "output": [
+     "Successfully tagged cbk35745-web:latest",
+     "Attaching to web-1",
+     "web-1  | v1",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built",
+     " Network cbk35745_default  Creating",
+     " Network cbk35745_default  Created",
+     " Container cbk35745-web-1  Creating",
+     " Container cbk35745-web-1  Created"
+    ]
+   },
+   {
+    "step": "docker image ls --format '{{.Repository}}:{{.Tag}}' | grep -- '-web' || true",
+    "exit": 0,
+    "output": [
+     "cbk35745-web:latest"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "pull-policy-build",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose up",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "Attaching to web-1",
+     "web-1  | v1",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " web  Built",
+     " Network cbk86833_default  Creating",
+     " Network cbk86833_default  Created",
+     " Container cbk86833-web-1  Creating",
+     " Container cbk86833-web-1  Created"
+    ]
+   },
+   {
+    "step": "echo v2 > msg.txt",
+    "exit": 0,
+    "output": []
+   },
+   {
+    "step": "docker compose up",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Attaching to web-1",
+     "web-1  | v2",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " web  Built",
+     " Container cbk86833-web-1  Recreate",
+     " Container cbk86833-web-1  Recreated"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "pull-policy-build",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose up",
+    "exit": 0,
+    "output": [
+     "Successfully tagged cbk78925-web:latest",
+     "Attaching to web-1",
+     "web-1  | v1",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built",
+     " Network cbk78925_default  Creating",
+     " Network cbk78925_default  Created",
+     " Container cbk78925-web-1  Creating",
+     " Container cbk78925-web-1  Created"
+    ]
+   },
+   {
+    "step": "echo v2 > msg.txt",
+    "exit": 0,
+    "output": []
+   },
+   {
+    "step": "docker compose up",
+    "exit": 0,
+    "output": [
+     " ---> a5e1e510f8f5",
+     "Successfully built a5e1e510f8f5",
+     "Successfully tagged cbk78925-web:latest",
+     "Attaching to web-1",
+     "web-1  | v2",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built",
+     " Container cbk78925-web-1  Recreate",
+     " Container cbk78925-web-1  Recreated"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "dockerfile-relative-to-context",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "from-app-folder",
+     " Network cbk32310_default  Creating",
+     " Network cbk32310_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "dockerfile-relative-to-context",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 8abb2d9a88ac",
+     " ---> Removed intermediate container 8abb2d9a88ac",
+     " ---> ccdc71b0a692",
+     "Step 3/3 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in eb21d2ade57e",
+     " ---> Removed intermediate container eb21d2ade57e",
+     " ---> 2a31e0877641",
+     "Successfully built 2a31e0877641",
+     "Successfully tagged cbk39469-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "from-app-folder",
+     " Network cbk39469_default  Creating",
+     " Network cbk39469_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "dockerfile-next-to-compose-only",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 17,
+    "output": [
+     "",
+     "failed to solve: failed to read dockerfile: open Dockerfile.dev: no such file or directory"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "dockerfile-next-to-compose-only",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 1,
+    "output": [
+     "Service web  Building",
+     "unable to prepare context: unable to evaluate symlinks in Dockerfile path: lstat /private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/cbk-amr07uuq/app/Dockerfile.dev: no such file or directory"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "dockerfile-parent-path",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "from-docker-folder",
+     " Network cbk82041_default  Creating",
+     " Network cbk82041_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "dockerfile-parent-path",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 3aaf0f456f49",
+     " ---> Removed intermediate container 3aaf0f456f49",
+     " ---> 918d7a04d024",
+     "Step 3/3 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 23b055c013a9",
+     " ---> Removed intermediate container 23b055c013a9",
+     " ---> 19849baa5c0d",
+     "Successfully built 19849baa5c0d",
+     "Successfully tagged cbk61087-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "from-docker-folder",
+     " Network cbk61087_default  Creating",
+     " Network cbk61087_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "copy-outside-context",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 17,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "#6 ERROR: failed to calculate checksum of ref 55348b16-2718-443d-ab75-9255b868a2cd::yrro3kgsm2m3yylho9il4znjb: \"/shared/x.txt\": not found",
+     "------",
+     " > [web 2/2] COPY ../shared/x.txt /x.txt:",
+     "------",
+     "failed to solve: failed to compute cache key: failed to calculate checksum of ref 55348b16-2718-443d-ab75-9255b868a2cd::yrro3kgsm2m3yylho9il4znjb: \"/shared/x.txt\": not found"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 17,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "#6 ERROR: failed to calculate checksum of ref 55348b16-2718-443d-ab75-9255b868a2cd::kw9ov1xyt1nx2znhiqh3ww6bu: \"/shared/x.txt\": not found",
+     "------",
+     " > [web 2/2] COPY ../shared/x.txt /x.txt:",
+     "------",
+     " Network cbk9008_default  Creating",
+     " Network cbk9008_default  Created",
+     "failed to solve: failed to compute cache key: failed to calculate checksum of ref 55348b16-2718-443d-ab75-9255b868a2cd::kw9ov1xyt1nx2znhiqh3ww6bu: \"/shared/x.txt\": not found"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "copy-outside-context",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 1,
+    "output": [
+     "Sending build context to Docker daemon     156B",
+     "",
+     "Step 1/4 : FROM alpine:3.20",
+     " ---> ab3fe4defd29",
+     "Step 2/4 : COPY ../shared/x.txt /x.txt",
+     " Service web  Building",
+     "COPY failed: forbidden path outside the build context: ../shared/x.txt ()"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 1,
+    "output": [
+     "Sending build context to Docker daemon     156B",
+     "",
+     "Step 1/4 : FROM alpine:3.20",
+     " ---> ab3fe4defd29",
+     "Step 2/4 : COPY ../shared/x.txt /x.txt",
+     " Network cbk85599_default  Creating",
+     " Network cbk85599_default  Created",
+     "COPY failed: forbidden path outside the build context: ../shared/x.txt ()"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "copy-outside-context-shadowed",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "inside",
+     " Network cbk26167_default  Creating",
+     " Network cbk26167_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "copy-outside-context-shadowed",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 1,
+    "output": [
+     "Sending build context to Docker daemon     212B",
+     "",
+     "Step 1/4 : FROM alpine:3.20",
+     " ---> ab3fe4defd29",
+     "Step 2/4 : COPY ../shared/x.txt /x.txt",
+     " Service web  Building",
+     "COPY failed: forbidden path outside the build context: ../shared/x.txt ()"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 1,
+    "output": [
+     "Sending build context to Docker daemon     212B",
+     "",
+     "Step 1/4 : FROM alpine:3.20",
+     " ---> ab3fe4defd29",
+     "Step 2/4 : COPY ../shared/x.txt /x.txt",
+     " Network cbk15862_default  Creating",
+     " Network cbk15862_default  Created",
+     "COPY failed: forbidden path outside the build context: ../shared/x.txt ()"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "copy-after-context-moved-up",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "outside",
+     " Network cbk48708_default  Creating",
+     " Network cbk48708_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "copy-after-context-moved-up",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 770737597ed4",
+     " ---> Removed intermediate container 770737597ed4",
+     " ---> 81de9b2e7614",
+     "Step 4/4 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 8f19d64daf32",
+     " ---> Removed intermediate container 8f19d64daf32",
+     " ---> 9c98182e467b",
+     "Successfully built 9c98182e467b",
+     "Successfully tagged cbk88935-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web",
+    "exit": 0,
+    "output": [
+     "outside",
+     " Network cbk88935_default  Creating",
+     " Network cbk88935_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "image-and-build-tag",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker image ls cbk-oracle/api --format '{{.Repository}}:{{.Tag}}'",
+    "exit": 0,
+    "output": [
+     "cbk-oracle/api:dev"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "image-and-build-tag",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 297873665d7a",
+     " ---> Removed intermediate container 297873665d7a",
+     " ---> 2e3aeb775942",
+     "Step 3/3 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 6291aca832ed",
+     " ---> Removed intermediate container 6291aca832ed",
+     " ---> 37955d475bbd",
+     "Successfully built 37955d475bbd",
+     "Successfully tagged cbk-oracle/api:dev",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker image ls cbk-oracle/api --format '{{.Repository}}:{{.Tag}}'",
+    "exit": 0,
+    "output": [
+     "cbk-oracle/api:dev"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "default-image-name",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " api  Built"
+    ]
+   },
+   {
+    "step": "docker image ls --format '{{.Repository}}:{{.Tag}}' | grep cbkname",
+    "exit": 0,
+    "output": [
+     "cbkname-api:latest"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "default-image-name",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 3874bbb2a50a",
+     " ---> Removed intermediate container 3874bbb2a50a",
+     " ---> 71c0f07fff9a",
+     "Step 3/3 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 071b7c746e24",
+     " ---> Removed intermediate container 071b7c746e24",
+     " ---> 99e016cab36a",
+     "Successfully built 99e016cab36a",
+     "Successfully tagged cbkname-api:latest",
+     " Service api  Building",
+     " Service api  Built",
+     " api  Built"
+    ]
+   },
+   {
+    "step": "docker image ls --format '{{.Repository}}:{{.Tag}}' | grep cbkname",
+    "exit": 0,
+    "output": [
+     "cbkname-api:latest"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "image-and-build-missing-up",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose up",
+    "exit": 0,
+    "output": [
+     "",
+     "Attaching to web-1",
+     "web-1  | built-not-pulled",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " web Pulling ",
+     " web Warning Get \"http://localhost:5999/v2/\": dial tcp 127.0.0.1:5999: connect: connection refused",
+     " web  Built",
+     " Network cbk52482_default  Creating",
+     " Network cbk52482_default  Created",
+     " Container cbk52482-web-1  Creating",
+     " Container cbk52482-web-1  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "image-and-build-missing-up",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose up",
+    "exit": 0,
+    "output": [
+     "web-1  | built-not-pulled",
+     "",
+     "\u001b[Kweb-1 exited with code 0",
+     " web Pulling ",
+     " web Warning Get \"http://localhost:5999/v2/\": dial tcp 127.0.0.1:5999: connect: connection refused",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built",
+     " Network cbk2116_default  Creating",
+     " Network cbk2116_default  Created",
+     " Container cbk2116-web-1  Creating",
+     " Container cbk2116-web-1  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "target-stage",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web cat /stage.txt",
+    "exit": 0,
+    "output": [
+     "dev",
+     " Network cbk27258_default  Creating",
+     " Network cbk27258_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "target-stage",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 729cfd99fee6",
+     " ---> Removed intermediate container 729cfd99fee6",
+     " ---> 63650ae48039",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in daf2d654ccf8",
+     " ---> Removed intermediate container daf2d654ccf8",
+     " ---> e3804e628a25",
+     "Successfully built e3804e628a25",
+     "Successfully tagged cbk83056-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web cat /stage.txt",
+    "exit": 0,
+    "output": [
+     "dev",
+     " Network cbk83056_default  Creating",
+     " Network cbk83056_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "no-target-last-stage",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web cat /stage.txt",
+    "exit": 0,
+    "output": [
+     "prod",
+     " Network cbk18014_default  Creating",
+     " Network cbk18014_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "no-target-last-stage",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 5d08bbcb5989",
+     " ---> Removed intermediate container 5d08bbcb5989",
+     " ---> fd1c30f9bac0",
+     "Step 8/8 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 0fa2ea3a3076",
+     " ---> Removed intermediate container 0fa2ea3a3076",
+     " ---> 963eb631f1b4",
+     "Successfully built 963eb631f1b4",
+     "Successfully tagged cbk93581-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web cat /stage.txt",
+    "exit": 0,
+    "output": [
+     "prod",
+     " Network cbk93581_default  Creating",
+     " Network cbk93581_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "target-missing-stage",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 17,
+    "output": [
+     "",
+     "failed to solve: target stage \"nosuch\" could not be found"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "target-missing-stage",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 1,
+    "output": [
+     "Sending build context to Docker daemon     213B",
+     "",
+     " Service web  Building",
+     "Error response from daemon: target stage \"nosuch\" could not be found"
+    ]
+   }
+  ]
+ }
+]

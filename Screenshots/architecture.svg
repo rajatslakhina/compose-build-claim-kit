@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="440" viewBox="0 0 970 440">
+<rect width="970" height="440" fill="#ffffff"/>
+<text x="30" y="40" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1f2328">ComposeBuildClaimKit</text>
+<rect x="30" y="70" width="250" height="86" rx="8" fill="#f6f8fa" stroke="#1f6feb" stroke-width="1.5"/>
+<text x="44" y="96" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328">Answer&#160;+&#160;question</text>
+<text x="44" y="120" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">prose,&#160;inline&#160;code</text>
+<text x="44" y="138" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">compose&#160;and&#160;Dockerfile&#160;blocks</text>
+<rect x="330" y="70" width="260" height="86" rx="8" fill="#f6f8fa" stroke="#1f6feb" stroke-width="1.5"/>
+<text x="344" y="96" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328">SceneReader</text>
+<text x="344" y="120" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">files,&#160;Dockerfile&#160;(merged)</text>
+<text x="344" y="138" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">Compose&#160;+&#160;build&#160;word&#160;per&#160;turn</text>
+<rect x="640" y="70" width="300" height="86" rx="8" fill="#f6f8fa" stroke="#1f6feb" stroke-width="1.5"/>
+<text x="654" y="96" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328">BuildProject&#160;+&#160;DockerfileSummary</text>
+<text x="654" y="120" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">build:&#160;keys,&#160;args,&#160;target,&#160;env</text>
+<text x="654" y="138" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">ARG&#160;/&#160;ENV&#160;/&#160;stages;&#160;7&#160;problems</text>
+<rect x="30" y="200" width="250" height="86" rx="8" fill="#f6f8fa" stroke="#1f6feb" stroke-width="1.5"/>
+<text x="44" y="226" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328">BuildClaimReader</text>
+<text x="44" y="250" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">clauses,&#160;conditions,&#160;quotes</text>
+<text x="44" y="268" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">contrasts&#160;keep&#160;their&#160;negation</text>
+<rect x="330" y="200" width="260" height="86" rx="8" fill="#f6f8fa" stroke="#1f6feb" stroke-width="1.5"/>
+<text x="344" y="226" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328">RuleCues&#160;(17&#160;rule&#160;pairs)</text>
+<text x="344" y="250" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">topic&#160;+&#160;phrase&#160;+&#160;negation</text>
+<text x="344" y="268" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">guards&#160;for&#160;neighbouring&#160;truths</text>
+<rect x="640" y="200" width="300" height="86" rx="8" fill="#f6f8fa" stroke="#1f6feb" stroke-width="1.5"/>
+<text x="654" y="226" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328">Topics&#160;+&#160;SentenceContext</text>
+<text x="654" y="250" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">args&#160;/&#160;environment&#160;/&#160;up&#160;/&#160;restart</text>
+<text x="654" y="268" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">question's&#160;subject&#160;as&#160;fallback</text>
+<rect x="180" y="330" width="300" height="86" rx="8" fill="#f6f8fa" stroke="#1f6feb" stroke-width="1.5"/>
+<text x="194" y="356" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328">BuildEvaluator</text>
+<text x="194" y="380" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">holds&#160;/&#160;caution&#160;/&#160;wrong</text>
+<text x="194" y="398" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">a&#160;correction&#160;per&#160;finding</text>
+<rect x="530" y="330" width="300" height="86" rx="8" fill="#f6f8fa" stroke="#1f6feb" stroke-width="1.5"/>
+<text x="544" y="356" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1f2328">BuildLedger&#160;(actor)</text>
+<text x="544" y="380" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">files&#160;across&#160;turns</text>
+<text x="544" y="398" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">repeated&#160;mistakes&#160;marked</text>
+<line x1="280" y1="113" x2="330" y2="113" stroke="#1f6feb" stroke-width="1.5"/>
+<line x1="590" y1="113" x2="640" y2="113" stroke="#1f6feb" stroke-width="1.5"/>
+<line x1="155" y1="156" x2="155" y2="200" stroke="#1f6feb" stroke-width="1.5"/>
+<line x1="280" y1="243" x2="330" y2="243" stroke="#1f6feb" stroke-width="1.5"/>
+<line x1="590" y1="243" x2="640" y2="243" stroke="#1f6feb" stroke-width="1.5"/>
+<line x1="790" y1="156" x2="790" y2="200" stroke="#1f6feb" stroke-width="1.5"/>
+<line x1="460" y1="286" x2="380" y2="330" stroke="#1f6feb" stroke-width="1.5"/>
+<line x1="480" y1="373" x2="530" y2="373" stroke="#1f6feb" stroke-width="1.5"/>
+<text x="30" y="430" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">Settled&#160;against&#160;Docker&#160;Compose&#160;2.32.4&#160;/&#160;Engine&#160;27.4&#160;with&#160;BuildKit&#160;and&#160;the&#160;classic&#160;builder:&#160;30&#160;build&#160;cases&#160;x&#160;2,&#160;22&#160;config&#160;cases,&#160;39&#160;keys</text>
+</svg>
