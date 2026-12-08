@@ -19,11 +19,17 @@ extension RuleCues {
                                     "not allowed"]
 
     /// The clause names a key that really is unknown under `build:`, or speaks of typos and unknown keys.
+    /// A key `build:` does not take, with "under `build:`" in the same clause: "`environment:` is allowed on the
+    /// service, not under `build:`" puts the place in another clause and is right.
     static func namesUnknownKey(_ scan: Scan) -> Bool {
         let keys = scan.codes.map { $0.code.trimmed }.filter { $0.hasSuffix(":") }.map { String($0.dropLast()) }
+        let underBuild = Words.containsAny(scan.plain, ["under build:", "under build", "inside build:",
+                                                        "in the build section", "under the build section",
+                                                        "nested under build", "under the build key"])
         return Words.containsAny(scan.plain, ["typo", "unknown", "misspelled", "misspelling", "additional property",
                                               "isn't a build key", "not a build key"])
-            || keys.contains { !BuildProject.buildKeys.contains($0) && $0 != "build" && !$0.hasPrefix("x-") }
+            || underBuild && keys.contains { !BuildProject.buildKeys.contains($0) && $0 != "build"
+                && !$0.hasPrefix("x-") }
     }
 
     static let unknownKeyCues: [RuleCue] = [
@@ -38,8 +44,15 @@ extension RuleCues {
 
     // MARK: docker compose up and a missing image
 
+    /// "Missing" said of the image itself: "if the `build:` section is missing" is another case.
+    static let imageMissing = ["image does not exist", "image doesn't exist", "image is missing", "missing image",
+                               "image isn't there", "image is not there", "no image yet", "image hasn't been built",
+                               "image has not been built", "not built yet", "first time", "first run", "after cloning",
+                               "fresh clone", "image isn't built", "image does not exist yet", "nonexistent image"]
+
     static func missingImageTopic(_ scan: Scan) -> Bool {
-        scan.owns(.up) && scan.names(.missing) && !scan.names(.target)
+        scan.owns(.up) && !scan.names(.target)
+            && Words.containsAny(scan.context.plain + " " + (scan.clause.condition ?? "").folded, imageMissing)
             && !(scan.context.topics.contains(.imageKey) && !scan.context.topics.contains(.buildKey))
     }
 
@@ -55,9 +68,15 @@ extension RuleCues {
 
     // MARK: target: naming no stage
 
+    /// A stage that does not exist, never `target:` itself left out ("when `target:` is missing ... last stage").
+    static let stageMissing = ["stage that doesn't exist", "stage that does not exist", "stage doesn't exist",
+                               "stage does not exist", "missing stage", "stage is missing", "no such stage",
+                               "names no stage", "nonexistent stage", "non-existent stage", "unknown stage",
+                               "stage that isn't there", "typo", "misspelled", "wrong name", "wrong stage"]
+
     static func missingTargetTopic(_ scan: Scan) -> Bool {
         scan.names(.target) && Words.containsAny(scan.context.plain + " " + (scan.clause.condition ?? "").folded,
-                                                 Topics.missing + ["no stage", "typo", "misspelled", "wrong name"])
+                                                 stageMissing)
     }
 
     static let fallsBackPhrases = [
@@ -76,7 +95,9 @@ extension RuleCues {
     // MARK: image: and build: with the image missing
 
     static func pullFirstTopic(_ scan: Scan) -> Bool {
-        scan.names(.imageAndBuild) && Words.containsAny(scan.plain, ["pull", "pulls", "pulling", "registry"])
+        let bothInSentence = scan.context.topics.contains(.imageKey) && scan.context.topics.contains(.buildKey)
+        return (scan.names(.imageAndBuild) || bothInSentence)
+            && Words.containsAny(scan.plain, ["pull", "pulls", "pulling", "registry"])
     }
 
     static let skipsPullPhrases = ["without trying to pull", "without pulling", "skips the pull", "skipping the pull",

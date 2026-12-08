@@ -51,8 +51,22 @@ struct NeighbourTests {
         "Compose builds the image with `docker compose build`; with `build: .` the default `Dockerfile` in the same "
             + "folder as the compose file is used.",
         "Your SwiftUI view composes the list, and the args are built when the app builds.",
-        "In Jetpack Compose, the environment is built at compile time and the args are passed to the composable."
+        "In Jetpack Compose, the environment is built at compile time and the args are passed to the composable.",
+        "`environment:` is allowed on the service, not under `build:`.",
+        "`environment:` is valid at the service level, not under `build:`.",
+        "When `target:` is missing, Compose uses the last stage of the Dockerfile.",
+        "If the `build:` section is missing, `docker compose up` won't build the image; it pulls it.",
+        "If the image does not exist yet and the service only has `image:`, `docker compose up` doesn't build it."
     ]
+
+    /// A file with `db` on `image:` only and `web` on `build:` only: neither is pulled-then-built.
+    @Test func separateImageAndBuildServices() {
+        let question = "What does up do?\n```yaml\nservices:\n  db:\n    image: postgres:16\n  web:\n    build: ./web\n```"
+        for text in ["`docker compose up` pulls `postgres:16` for `db` and builds `web` without pulling anything for it.",
+                     "Compose doesn't try to pull `web`; it builds it from `./web`."] {
+            #expect(checker.check(text, context: question).flagged.isEmpty, "\(text)")
+        }
+    }
 
     @Test func trueShapesStayQuiet() {
         for text in Self.trueShapes {

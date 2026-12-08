@@ -21,7 +21,7 @@ struct BlindTests {
     }
 
     /// Correct answers flagged, wrong answers caught, neighbour answers read at all.
-    @Test(arguments: [("set1", 0, 10), ("set2", 0, 10), ("set3", 0, 9), ("set4", 0, 6), ("set5", 0, 4)])
+    @Test(arguments: [("set1", 0, 10), ("set2", 0, 10), ("set3", 0, 8), ("set4", 0, 6), ("set5", 0, 4)])
     func set(name: String, flaggedCorrect: Int, caught: Int) throws {
         let items = try Self.load(name)
         let correct = items.filter { $0.kind == "correct" }

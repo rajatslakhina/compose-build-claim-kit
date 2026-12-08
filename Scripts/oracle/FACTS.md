@@ -49,6 +49,8 @@ says otherwise. Scripts: `build_cases.py` (30 cases) and `config_cases.py` (22 `
     when the pull fails.
 19. `target: dev` makes the image the `dev` stage of a multi-stage Dockerfile; without `target:` it is the last
     stage. A `target:` naming no stage stops the build: `target stage "nosuch" could not be found`.
+    Stage names match without case: `target: DEV` built `AS dev`, `target: dev` built `AS Dev`, with both builders
+    (`target_case.json`, added with 1.0.1).
 
 ## What `docker compose config` refuses (before anything is built)
 20. An unknown key under `build:` (a typo such as `contxt:`): "Additional property contxt is not allowed". Keys

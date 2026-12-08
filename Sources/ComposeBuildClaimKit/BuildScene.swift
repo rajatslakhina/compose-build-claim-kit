@@ -81,10 +81,8 @@ enum SceneReader {
         scene.carried = Topics.of(answer + "\n" + context).intersection(Topic.carried)
         let services = (answerProjects + contextProjects).flatMap(\.services)
         if services.contains(where: { !$0.bareArgs.isEmpty }) { scene.carried.insert(.noValue) }
-        let named = Topics.of(answer + "\n" + context)
-        if services.contains(where: \.hasImage) || named.contains(.imageKey) && named.contains(.buildKey) {
-            scene.carried.insert(.imageAndBuild)
-        }
+        // One service with both keys: `db` with only `image:` and `web` with only `build:` is not that case.
+        if services.contains(where: \.hasImage) { scene.carried.insert(.imageAndBuild) }
         return scene
     }
 

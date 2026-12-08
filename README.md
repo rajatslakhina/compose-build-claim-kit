@@ -131,7 +131,8 @@ let report = await ledger.review(response.text, context: request.lastUserMessage
 ## How the rules were settled
 
 Every rule and file problem rests on a measurement on this Mac (Docker Compose 2.32.4, Engine 27.4 on colima,
-`alpine:3.20`); `Scripts/oracle/` holds the scripts and their JSON, and `Scripts/oracle/FACTS.md` the fact sheet.
+`alpine:3.20`), with one documented choice that was not measured: `BUILDKIT_*` args and `SOURCE_DATE_EPOCH`, which
+BuildKit reads itself, are not reported as undeclared; `Scripts/oracle/` holds the scripts and their JSON, and `Scripts/oracle/FACTS.md` the fact sheet.
 
 - **30 build cases, each run twice:** with the default builder (BuildKit inside the daemon; `docker buildx` is not
   installed) and with `DOCKER_BUILDKIT=0`, in a fresh folder, clean environment, `--no-cache`, cleaned up in a
@@ -148,7 +149,8 @@ Every rule and file problem rests on a measurement on this Mac (Docker Compose 2
 - `up` builds a missing image, reuses it after a Dockerfile edit (old code runs), `restart` keeps it, `up --build`
   rebuilds, `pull_policy: build` rebuilds every time. `dockerfile:` resolves from the context; a Dockerfile in
   `../docker/` builds. `image:` + `build:` tags the build and, with the image missing, `up` tries a pull first
-  ("connection refused") and then builds. `target:` picks the stage; none means the last; a missing one stops the
+  ("connection refused") and then builds. `target:` picks the stage (matched without case: `target: DEV` built `AS dev` and
+  `target: dev` built `AS Dev`, with both builders); none means the last; a missing one stops the
   build.
 - **22 `docker compose config` cases and 39 candidate `build:` keys** settled which files compose refuses before
   building; `ParityTests` replays the 19 cases the reader models and all 39 keys.
@@ -157,8 +159,8 @@ Every rule and file problem rests on a measurement on this Mac (Docker Compose 2
 
 ![Quality gates](Screenshots/quality-gates.svg)
 
-- Build: 0 errors, 0 warnings. Tests: 35 in 8 suites (Swift Testing; a parameterised test counts once), all passing (`--no-parallel`).
-- Coverage: 100.00% of lines (1715) and functions (522) on all 23 library files; regions 99.63%. (The raw TOTAL row also
+- Build: 0 errors, 0 warnings. Tests: 36 in 8 suites (Swift Testing; a parameterised test counts once), all passing (`--no-parallel`).
+- Coverage: 100.00% of lines (1725) and functions (524) on all 23 library files; regions 99.63%. (The raw TOTAL row also
   counts SwiftPM's generated `test_entry_point.swift` and `resource_bundle_accessor.swift`.)
 - SwiftLint 0.63.2 `--strict`: 0 violations (tool-verified).
 - Blind answer sets, written by agents that saw the fact sheet and never the code; all are test suites:
@@ -181,7 +183,15 @@ Every rule and file problem rests on a measurement on this Mac (Docker Compose 2
     statements from outside the fact sheet (bind mounts, named volumes, Vite build-time values, `--pull`, `--no-build`).
     The flag: "To get a value into the build:", a purpose lead-in read as a claim; a clause that opens with "to" now
     states nothing.
-  - After the last fixes: sets 1-5 flag 0 correct answers and catch 10, 10, 9 and 6 of 10, and 4 of 5. Misses left: the default
+  - Set 5's prompt named the outside-the-sheet topics, and they overlap the families fixed before it, so its rate is
+    an upper bound on how well those families generalise, not proof that others are clean.
+  - **1.0.1 (same day):** a final probe of six true statements in the three families widened last (`db` on `image:`
+    only and `web` on `build:` only, "`environment:` is allowed on the service, not under `build:`", "when `target:`
+    is missing, Compose uses the last stage", "if the `build:` section is missing, `up` pulls") flagged all six in
+    1.0.0. Narrowed toward silence: pull-first needs one service with both keys (or both in the sentence), the
+    unknown-key wrong side needs "under `build:`" in its clause or a typo word, a missing target needs a stage word, a
+    missing image needs "image" next to "missing". All six are a test suite.
+  - After the last fixes: sets 1-5 flag 0 correct answers and catch 10, 10, 8 and 6 of 10, and 4 of 5. Misses left: the default
     image name (`<project>-<service>`, not modelled), proxy args needing `ARG` (the proxy family is left alone),
     `args: VERSION=1` "split for you", and a value-less entry written without backticks in the question.
   - Every neighbour answer of the sets, fed as a later turn after a compose build turn, stays quiet.

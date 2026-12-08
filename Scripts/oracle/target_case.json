@@ -1,0 +1,126 @@
+[
+ {
+  "case": "target-case-insensitive",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web cat /stage.txt",
+    "exit": 0,
+    "output": [
+     "dev",
+     " Network cbk80044_default  Creating",
+     " Network cbk80044_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "target-case-insensitive",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in 1326fc89532a",
+     " ---> Removed intermediate container 1326fc89532a",
+     " ---> 36ee9c56f6a8",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 0f509c374fe4",
+     " ---> Removed intermediate container 0f509c374fe4",
+     " ---> 56c1ab8fe85a",
+     "Successfully built 56c1ab8fe85a",
+     "Successfully tagged cbk15772-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web cat /stage.txt",
+    "exit": 0,
+    "output": [
+     "dev",
+     " Network cbk15772_default  Creating",
+     " Network cbk15772_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "stage-name-case",
+  "builder": "default",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web cat /stage.txt",
+    "exit": 0,
+    "output": [
+     "dev",
+     " Network cbk80289_default  Creating",
+     " Network cbk80289_default  Created"
+    ]
+   }
+  ]
+ },
+ {
+  "case": "stage-name-case",
+  "builder": "classic",
+  "steps": [
+   {
+    "step": "docker compose build --no-cache",
+    "exit": 0,
+    "output": [
+     " ---> Running in df25fdaebb99",
+     " ---> Removed intermediate container df25fdaebb99",
+     " ---> c51ee7c580df",
+     "Step 5/5 : LABEL com.docker.compose.image.builder=classic",
+     " ---> Running in 2ab2c9f90aca",
+     " ---> Removed intermediate container 2ab2c9f90aca",
+     " ---> 9bb8648e86c7",
+     "Successfully built 9bb8648e86c7",
+     "Successfully tagged cbk21962-web:latest",
+     " Service web  Building",
+     " Service web  Built",
+     " web  Built"
+    ]
+   },
+   {
+    "step": "docker compose run --rm web cat /stage.txt",
+    "exit": 0,
+    "output": [
+     "dev",
+     " Network cbk21962_default  Creating",
+     " Network cbk21962_default  Created"
+    ]
+   }
+  ]
+ }
+]
